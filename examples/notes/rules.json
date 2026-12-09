@@ -1,0 +1,12 @@
+[
+  {"id": "R1", "description": "Latest HbA1c >= 8%", "condition": {"field": "latest.HbA1c", "op": ">=", "value": 8, "unit": "%"}},
+  {"id": "R2", "description": "Active diabetes and no active metformin", "condition": {"all": [{"field": "diagnosis.diabetes", "op": "eq", "value": "active"}, {"field": "medication.metformin", "op": "not_active"}]}},
+  {"id": "R3", "description": "Latest potassium < 3 mmol/L", "condition": {"field": "latest.potassium", "op": "<", "value": 3, "unit": "mmol/L"}},
+  {"id": "R4", "description": "Latest HbA1c has missing value", "condition": {"field": "latest.HbA1c", "op": "missing_value"}},
+  {"id": "R5", "description": "Active metformin and explicitly resolved diabetes", "condition": {"all": [{"field": "medication.metformin", "op": "eq", "value": "started"}, {"field": "diagnosis.diabetes", "op": "eq", "value": "resolved"}]}},
+  {"id": "N1", "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it", "condition": {"all": [{"field": "diagnosis.diabetes", "op": "eq", "value": "active"}, {"field": "note.diabetes", "op": "eq", "value": "negated"}]}},
+  {"id": "N2", "description": "Contradiction: structured record has metformin started, latest note says it was stopped", "condition": {"all": [{"field": "medication.metformin", "op": "eq", "value": "started"}, {"field": "note.metformin", "op": "eq", "value": "stopped"}]}},
+  {"id": "N3", "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists", "condition": {"all": [{"field": "note.HbA1c", "op": "eq", "value": "affirmed"}, {"field": "note_value.HbA1c", "op": ">=", "value": 8, "unit": "%"}, {"field": "latest.HbA1c", "op": "absent"}]}},
+  {"id": "N4", "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis", "condition": {"all": [{"field": "note.diabetes", "op": "eq", "value": "uncertain"}, {"field": "diagnosis.diabetes", "op": "absent"}]}},
+  {"id": "N5", "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis", "condition": {"all": [{"field": "note.diabetes", "op": "eq", "value": "affirmed"}, {"field": "diagnosis.diabetes", "op": "absent"}]}}
+]

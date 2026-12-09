@@ -1,0 +1,492 @@
+{
+  "environment": {
+    "python": "3.9.6",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "extraction": {
+    "fact_accuracy": 1.0,
+    "facts_checked": 40,
+    "fact_errors": [],
+    "records_in": 41,
+    "records_accounted_for": 41,
+    "completeness": 1.0,
+    "breakdown": {
+      "original_events": 36,
+      "corrections_applied": 4,
+      "logged_duplicates_or_invalid": 1,
+      "unapplied_corrections": 0
+    }
+  },
+  "reasoning": {
+    "final_alerts": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "accuracy": 1.0,
+      "cells": 50
+    },
+    "transitions": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "exact_sequence_match": true
+    }
+  },
+  "contradictions": {
+    "clinical_contradictions": {
+      "rules": [
+        "R5"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    "data_quality_fault_injection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "injected_faults": 10
+    },
+    "final_alerts_unchanged_under_faults": true
+  },
+  "retrieval": {
+    "queries": 11,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "micro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "corrected_values_served": true,
+    "per_query": [
+      {
+        "query": "all HbA1c results",
+        "args": {
+          "code": "HbA1c"
+        },
+        "retrieved": [
+          "L01",
+          "L03",
+          "L06",
+          "L07A",
+          "L02",
+          "L10",
+          "L05",
+          "L07B"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "chronological": true
+      },
+      {
+        "query": "all potassium results",
+        "args": {
+          "code": "potassium"
+        },
+        "retrieved": [
+          "L08",
+          "L09",
+          "L08B"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "chronological": true
+      },
+      {
+        "query": "metformin records",
+        "args": {
+          "code": "metformin"
+        },
+        "retrieved": [
+          "M01",
+          "M04A",
+          "M09",
+          "M04B",
+          "M04C"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "chronological": true
+      },
+      {
+        "query": "P004 medications",
+        "args": {
+          "patient_id": "P004",
+          "event_type": "medication"
+        },
+        "retrieved": [
+          "M04A",
+          "M04B",
+          "M04C"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "chronological": true
+      },
+      {
+        "query": "diabetes diagnoses from 2026-11-05",
+        "args": {
+          "code": "diabetes",
+          "start": "2026-11-05"
+        },
+        "retrieved": [
+          "D05B"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "chronological": true
+      },
+      {
+        "query": "P010 full record",
+        "args": {
+          "patient_id": "P010"
+        },
+        "retrieved": [
+          "V10",
+          "D10",
+          "L10"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "chronological": true
+      },
+      {
+        "query": "HbA1c 2026-11-06..08",
+        "args": {
+          "code": "HbA1c",
+          "start": "2026-11-06",
+          "end": "2026-11-08"
+        },
+        "retrieved": [
+          "L05",
+          "L07B"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "chronological": true
+      },
+      {
+        "query": "HbA1c up to 2026-11-02",
+        "args": {
+          "code": "hba1c",
+          "end": "2026-11-02"
+        },
+        "retrieved": [
+          "L01",
+          "L03",
+          "L06",
+          "L07A"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "chronological": true
+      },
+      {
+        "query": "encounters",
+        "args": {
+          "event_type": "encounter"
+        },
+        "retrieved": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07",
+          "V08",
+          "V09",
+          "V10"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "chronological": true
+      },
+      {
+        "query": "P009 labs and diagnoses (lab_result)",
+        "args": {
+          "patient_id": "P009",
+          "event_type": "lab_result"
+        },
+        "retrieved": [
+          "L09"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "chronological": true
+      },
+      {
+        "query": "unknown code",
+        "args": {
+          "code": "insulin"
+        },
+        "retrieved": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "chronological": true
+      }
+    ]
+  },
+  "traceability": {
+    "observations": 75,
+    "positive_observations": 29,
+    "rates": {
+      "has_rule": 1.0,
+      "has_facts": 1.0,
+      "evidence_ids_resolve": 1.0,
+      "positive_has_evidence": 1.0,
+      "evidence_includes_all_corrections": 1.0
+    },
+    "failures": []
+  },
+  "notes": {
+    "example_dataset": {
+      "notes": 18,
+      "finding_exact": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 32,
+        "fp": 0,
+        "fn": 0
+      },
+      "concept_detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "assertion_accuracy": 1.0,
+      "errors": {
+        "spurious": [],
+        "missed_or_wrong": []
+      },
+      "final_alerts": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "cells": 130,
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "spans_and_evidence_traceable": "32/32"
+    },
+    "unseen_phrasings": {
+      "cases": 15,
+      "finding_exact": {
+        "precision": 0.6,
+        "recall": 0.5625,
+        "f1": 0.5806,
+        "tp": 9,
+        "fp": 6,
+        "fn": 7
+      },
+      "concept_detection": {
+        "precision": 1.0,
+        "recall": 0.9375,
+        "f1": 0.9677
+      },
+      "assertion_accuracy": 0.6,
+      "errors": {
+        "spurious": [
+          "('1', 'diabetes', 'affirmed', None)",
+          "('11', 'insulin', 'negated', None)",
+          "('14', 'potassium', 'uncertain', 3.2)",
+          "('4', 'HbA1c', 'affirmed', 9.2)",
+          "('5', 'hypertension', 'affirmed', None)",
+          "('8', 'metformin', 'affirmed', None)"
+        ],
+        "missed_or_wrong": [
+          "('1', 'diabetes', 'negated', None)",
+          "('11', 'insulin', 'affirmed', None)",
+          "('14', 'potassium', 'affirmed', 3.2)",
+          "('4', 'HbA1c', 'historical', 9.2)",
+          "('5', 'hypertension', 'family', None)",
+          "('8', 'metformin', 'stopped', None)",
+          "('9', 'potassium', 'affirmed', 3.4)"
+        ]
+      },
+      "failing_cases": [
+        {
+          "text": "Diabetes: negative.",
+          "expected": [
+            [
+              "diabetes",
+              "negated",
+              null
+            ]
+          ],
+          "got": [
+            [
+              "diabetes",
+              "affirmed",
+              null
+            ]
+          ]
+        },
+        {
+          "text": "HbA1c of 9.2% three months ago.",
+          "expected": [
+            [
+              "HbA1c",
+              "historical",
+              9.2
+            ]
+          ],
+          "got": [
+            [
+              "HbA1c",
+              "affirmed",
+              9.2
+            ]
+          ]
+        },
+        {
+          "text": "Mother and sister have hypertension.",
+          "expected": [
+            [
+              "hypertension",
+              "family",
+              null
+            ]
+          ],
+          "got": [
+            [
+              "hypertension",
+              "affirmed",
+              null
+            ]
+          ]
+        },
+        {
+          "text": "Off metformin since August.",
+          "expected": [
+            [
+              "metformin",
+              "stopped",
+              null
+            ]
+          ],
+          "got": [
+            [
+              "metformin",
+              "affirmed",
+              null
+            ]
+          ]
+        },
+        {
+          "text": "K 3.4 mmol/L.",
+          "expected": [
+            [
+              "potassium",
+              "affirmed",
+              3.4
+            ]
+          ],
+          "got": []
+        },
+        {
+          "text": "No hypoglycemia on insulin.",
+          "expected": [
+            [
+              "insulin",
+              "affirmed",
+              null
+            ]
+          ],
+          "got": [
+            [
+              "insulin",
+              "negated",
+              null
+            ]
+          ]
+        },
+        {
+          "text": "Possible hypokalemia, potassium 3.2 mmol/L.",
+          "expected": [
+            [
+              "hypokalemia",
+              "uncertain",
+              null
+            ],
+            [
+              "potassium",
+              "affirmed",
+              3.2
+            ]
+          ],
+          "got": [
+            [
+              "hypokalemia",
+              "uncertain",
+              null
+            ],
+            [
+              "potassium",
+              "uncertain",
+              3.2
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "consistency": {
+    "repeated_runs": 20,
+    "distinct_output_digests": 1,
+    "identical_across_repeats": true,
+    "shuffled_arrival_orders": 50,
+    "final_state_identical_after_shuffle": 50
+  },
+  "performance": {
+    "runs_per_size": 5,
+    "results": [
+      {
+        "patients": 10,
+        "events": 41,
+        "median_seconds": 0.0015,
+        "events_per_second": 27030,
+        "peak_memory_mb": 0.09,
+        "alerts_correct_at_scale": true
+      },
+      {
+        "patients": 100,
+        "events": 410,
+        "median_seconds": 0.0156,
+        "events_per_second": 26308,
+        "peak_memory_mb": 1.07,
+        "alerts_correct_at_scale": true
+      },
+      {
+        "patients": 1000,
+        "events": 4100,
+        "median_seconds": 0.1645,
+        "events_per_second": 24918,
+        "peak_memory_mb": 10.99,
+        "alerts_correct_at_scale": true
+      }
+    ]
+  }
+}

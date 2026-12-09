@@ -1,0 +1,463 @@
+[
+  {
+    "event_id": "V01",
+    "patient_id": "P001",
+    "event_type": "encounter",
+    "occurred_at": "2026-11-01T09:00:00Z",
+    "payload": {
+      "kind": "outpatient"
+    },
+    "arrival_sequence": 1
+  },
+  {
+    "event_id": "V02",
+    "patient_id": "P002",
+    "event_type": "encounter",
+    "occurred_at": "2026-11-01T09:00:00Z",
+    "payload": {
+      "kind": "outpatient"
+    },
+    "arrival_sequence": 2
+  },
+  {
+    "event_id": "V03",
+    "patient_id": "P003",
+    "event_type": "encounter",
+    "occurred_at": "2026-11-01T09:00:00Z",
+    "payload": {
+      "kind": "outpatient"
+    },
+    "arrival_sequence": 3
+  },
+  {
+    "event_id": "V04",
+    "patient_id": "P004",
+    "event_type": "encounter",
+    "occurred_at": "2026-11-01T09:00:00Z",
+    "payload": {
+      "kind": "outpatient"
+    },
+    "arrival_sequence": 4
+  },
+  {
+    "event_id": "V05",
+    "patient_id": "P005",
+    "event_type": "encounter",
+    "occurred_at": "2026-11-01T09:00:00Z",
+    "payload": {
+      "kind": "outpatient"
+    },
+    "arrival_sequence": 5
+  },
+  {
+    "event_id": "V06",
+    "patient_id": "P006",
+    "event_type": "encounter",
+    "occurred_at": "2026-11-01T09:00:00Z",
+    "payload": {
+      "kind": "outpatient"
+    },
+    "arrival_sequence": 6
+  },
+  {
+    "event_id": "V07",
+    "patient_id": "P007",
+    "event_type": "encounter",
+    "occurred_at": "2026-11-01T09:00:00Z",
+    "payload": {
+      "kind": "outpatient"
+    },
+    "arrival_sequence": 7
+  },
+  {
+    "event_id": "V08",
+    "patient_id": "P008",
+    "event_type": "encounter",
+    "occurred_at": "2026-11-01T09:00:00Z",
+    "payload": {
+      "kind": "outpatient"
+    },
+    "arrival_sequence": 8
+  },
+  {
+    "event_id": "V09",
+    "patient_id": "P009",
+    "event_type": "encounter",
+    "occurred_at": "2026-11-01T09:00:00Z",
+    "payload": {
+      "kind": "outpatient"
+    },
+    "arrival_sequence": 9
+  },
+  {
+    "event_id": "V10",
+    "patient_id": "P010",
+    "event_type": "encounter",
+    "occurred_at": "2026-11-01T09:00:00Z",
+    "payload": {
+      "kind": "outpatient"
+    },
+    "arrival_sequence": 10
+  },
+  {
+    "event_id": "L01",
+    "patient_id": "P001",
+    "event_type": "lab_result",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "test": "HbA1c",
+      "value": 8.5,
+      "unit": "%"
+    },
+    "arrival_sequence": 11
+  },
+  {
+    "event_id": "D01",
+    "patient_id": "P001",
+    "event_type": "diagnosis",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "condition": "diabetes",
+      "status": "active"
+    },
+    "arrival_sequence": 12
+  },
+  {
+    "event_id": "M01",
+    "patient_id": "P001",
+    "event_type": "medication",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "drug": "metformin",
+      "status": "started"
+    },
+    "arrival_sequence": 13
+  },
+  {
+    "event_id": "C01",
+    "patient_id": "P001",
+    "event_type": "correction",
+    "occurred_at": "2026-11-04T09:00:00Z",
+    "payload": {
+      "target_event_id": "L01",
+      "patch": {
+        "value": 5.5
+      }
+    },
+    "arrival_sequence": 14
+  },
+  {
+    "event_id": "L02",
+    "patient_id": "P002",
+    "event_type": "lab_result",
+    "occurred_at": "2026-11-03T09:00:00Z",
+    "payload": {
+      "test": "HbA1c",
+      "value": 9,
+      "unit": "%"
+    },
+    "arrival_sequence": 15
+  },
+  {
+    "event_id": "L02",
+    "patient_id": "P002",
+    "event_type": "lab_result",
+    "occurred_at": "2026-11-03T09:00:00Z",
+    "payload": {
+      "test": "HbA1c",
+      "value": 9,
+      "unit": "%"
+    },
+    "arrival_sequence": 16
+  },
+  {
+    "event_id": "D02",
+    "patient_id": "P002",
+    "event_type": "diagnosis",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "condition": "diabetes",
+      "status": "active"
+    },
+    "arrival_sequence": 17
+  },
+  {
+    "event_id": "C03",
+    "patient_id": "P003",
+    "event_type": "correction",
+    "occurred_at": "2026-11-05T09:00:00Z",
+    "payload": {
+      "target_event_id": "L03",
+      "patch": {
+        "value": 6
+      }
+    },
+    "arrival_sequence": 18
+  },
+  {
+    "event_id": "L03",
+    "patient_id": "P003",
+    "event_type": "lab_result",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "test": "HbA1c",
+      "value": 9,
+      "unit": "%"
+    },
+    "arrival_sequence": 19
+  },
+  {
+    "event_id": "D03",
+    "patient_id": "P003",
+    "event_type": "diagnosis",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "condition": "diabetes",
+      "status": "active"
+    },
+    "arrival_sequence": 20
+  },
+  {
+    "event_id": "M04B",
+    "patient_id": "P004",
+    "event_type": "medication",
+    "occurred_at": "2026-11-05T09:00:00Z",
+    "payload": {
+      "drug": "metformin",
+      "status": "stopped"
+    },
+    "arrival_sequence": 21
+  },
+  {
+    "event_id": "M04A",
+    "patient_id": "P004",
+    "event_type": "medication",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "drug": "metformin",
+      "status": "started"
+    },
+    "arrival_sequence": 22
+  },
+  {
+    "event_id": "D04",
+    "patient_id": "P004",
+    "event_type": "diagnosis",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "condition": "diabetes",
+      "status": "active"
+    },
+    "arrival_sequence": 23
+  },
+  {
+    "event_id": "M04C",
+    "patient_id": "P004",
+    "event_type": "medication",
+    "occurred_at": "2026-11-07T09:00:00Z",
+    "payload": {
+      "drug": "metformin",
+      "status": "started"
+    },
+    "arrival_sequence": 24
+  },
+  {
+    "event_id": "D05A",
+    "patient_id": "P005",
+    "event_type": "diagnosis",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "condition": "diabetes",
+      "status": "active"
+    },
+    "arrival_sequence": 25
+  },
+  {
+    "event_id": "D05B",
+    "patient_id": "P005",
+    "event_type": "diagnosis",
+    "occurred_at": "2026-11-05T09:00:00Z",
+    "payload": {
+      "condition": "diabetes",
+      "status": "resolved"
+    },
+    "arrival_sequence": 26
+  },
+  {
+    "event_id": "L05",
+    "patient_id": "P005",
+    "event_type": "lab_result",
+    "occurred_at": "2026-11-06T09:00:00Z",
+    "payload": {
+      "test": "HbA1c",
+      "value": 8,
+      "unit": "%"
+    },
+    "arrival_sequence": 27
+  },
+  {
+    "event_id": "L06",
+    "patient_id": "P006",
+    "event_type": "lab_result",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "test": "HbA1c",
+      "value": null,
+      "unit": "%"
+    },
+    "arrival_sequence": 28
+  },
+  {
+    "event_id": "D06",
+    "patient_id": "P006",
+    "event_type": "diagnosis",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "condition": "diabetes",
+      "status": "active"
+    },
+    "arrival_sequence": 29
+  },
+  {
+    "event_id": "L07B",
+    "patient_id": "P007",
+    "event_type": "lab_result",
+    "occurred_at": "2026-11-08T09:00:00Z",
+    "payload": {
+      "test": "HbA1c",
+      "value": 6,
+      "unit": "%"
+    },
+    "arrival_sequence": 30
+  },
+  {
+    "event_id": "L07A",
+    "patient_id": "P007",
+    "event_type": "lab_result",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "test": "HbA1c",
+      "value": 9,
+      "unit": "%"
+    },
+    "arrival_sequence": 31
+  },
+  {
+    "event_id": "D07",
+    "patient_id": "P007",
+    "event_type": "diagnosis",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "condition": "diabetes",
+      "status": "active"
+    },
+    "arrival_sequence": 32
+  },
+  {
+    "event_id": "L08",
+    "patient_id": "P008",
+    "event_type": "lab_result",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "test": "potassium",
+      "value": 2.8,
+      "unit": "mmol/L"
+    },
+    "arrival_sequence": 33
+  },
+  {
+    "event_id": "L08B",
+    "patient_id": "P008",
+    "event_type": "lab_result",
+    "occurred_at": "2026-11-06T09:00:00Z",
+    "payload": {
+      "test": "potassium",
+      "value": 4.1,
+      "unit": "mmol/L"
+    },
+    "arrival_sequence": 34
+  },
+  {
+    "event_id": "L09",
+    "patient_id": "P009",
+    "event_type": "lab_result",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "test": "potassium",
+      "value": 2.9,
+      "unit": "mmol/L"
+    },
+    "arrival_sequence": 35
+  },
+  {
+    "event_id": "M09",
+    "patient_id": "P009",
+    "event_type": "medication",
+    "occurred_at": "2026-11-03T09:00:00Z",
+    "payload": {
+      "drug": "metformin",
+      "status": "started"
+    },
+    "arrival_sequence": 36
+  },
+  {
+    "event_id": "D09",
+    "patient_id": "P009",
+    "event_type": "diagnosis",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "condition": "diabetes",
+      "status": "resolved"
+    },
+    "arrival_sequence": 37
+  },
+  {
+    "event_id": "D10",
+    "patient_id": "P010",
+    "event_type": "diagnosis",
+    "occurred_at": "2026-11-02T09:00:00Z",
+    "payload": {
+      "condition": "diabetes",
+      "status": "active"
+    },
+    "arrival_sequence": 38
+  },
+  {
+    "event_id": "L10",
+    "patient_id": "P010",
+    "event_type": "lab_result",
+    "occurred_at": "2026-11-03T09:00:00Z",
+    "payload": {
+      "test": "HbA1c",
+      "value": 8,
+      "unit": "%"
+    },
+    "arrival_sequence": 39
+  },
+  {
+    "event_id": "C10",
+    "patient_id": "P010",
+    "event_type": "correction",
+    "occurred_at": "2026-11-04T09:00:00Z",
+    "payload": {
+      "target_event_id": "L10",
+      "patch": {
+        "value": null
+      }
+    },
+    "arrival_sequence": 40
+  },
+  {
+    "event_id": "C10B",
+    "patient_id": "P010",
+    "event_type": "correction",
+    "occurred_at": "2026-11-05T09:00:00Z",
+    "payload": {
+      "target_event_id": "L10",
+      "patch": {
+        "value": 8.2
+      }
+    },
+    "arrival_sequence": 41
+  }
+]

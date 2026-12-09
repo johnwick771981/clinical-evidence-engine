@@ -1,0 +1,4672 @@
+{
+  "final_state": {
+    "P101": {
+      "active_alerts": [
+        "N2"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D101",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D101"
+              ],
+              "provenance": "structured_record"
+            },
+            {
+              "field": "medication.metformin",
+              "exists": true,
+              "value": "started",
+              "unit": null,
+              "source_event_id": "M101",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "M101"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": true,
+              "value": "started",
+              "unit": null,
+              "source_event_id": "M101",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "M101"
+              ],
+              "provenance": "structured_record"
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D101",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D101"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D101",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D101"
+              ],
+              "provenance": "structured_record"
+            },
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "resolved",
+              "unit": null,
+              "source_event_id": "N109#01",
+              "occurred_at": "2026-11-08T09:00:00Z",
+              "evidence": [
+                "N109#01",
+                "N109"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N109",
+              "source_text": "Diabetes in remission after weight loss",
+              "span": [
+                0,
+                8
+              ],
+              "triggers": [
+                {
+                  "text": "in remission",
+                  "status": "ended"
+                }
+              ]
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "supported",
+          "evidence": [
+            "M101",
+            "N109#02",
+            "N109"
+          ],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": true,
+              "value": "started",
+              "unit": null,
+              "source_event_id": "M101",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "M101"
+              ],
+              "provenance": "structured_record"
+            },
+            {
+              "field": "note.metformin",
+              "exists": true,
+              "value": "stopped",
+              "unit": null,
+              "source_event_id": "N109#02",
+              "occurred_at": "2026-11-08T09:00:00Z",
+              "evidence": [
+                "N109#02",
+                "N109"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N109",
+              "source_text": "Metformin stopped",
+              "span": [
+                41,
+                50
+              ],
+              "triggers": [
+                {
+                  "text": "stopped",
+                  "status": "ended"
+                }
+              ]
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N101#03",
+              "occurred_at": "2026-11-03T09:00:00Z",
+              "evidence": [
+                "N101#03",
+                "N101"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N101",
+              "source_text": "HbA1c 7.2% today",
+              "span": [
+                103,
+                108
+              ],
+              "triggers": []
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": true,
+              "value": 7.2,
+              "unit": "%",
+              "source_event_id": "N101#03",
+              "occurred_at": "2026-11-03T09:00:00Z",
+              "evidence": [
+                "N101#03",
+                "N101"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N101",
+              "source_text": "HbA1c 7.2% today",
+              "span": [
+                103,
+                108
+              ],
+              "triggers": []
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "resolved",
+              "unit": null,
+              "source_event_id": "N109#01",
+              "occurred_at": "2026-11-08T09:00:00Z",
+              "evidence": [
+                "N109#01",
+                "N109"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N109",
+              "source_text": "Diabetes in remission after weight loss",
+              "span": [
+                0,
+                8
+              ],
+              "triggers": [
+                {
+                  "text": "in remission",
+                  "status": "ended"
+                }
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D101",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D101"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "resolved",
+              "unit": null,
+              "source_event_id": "N109#01",
+              "occurred_at": "2026-11-08T09:00:00Z",
+              "evidence": [
+                "N109#01",
+                "N109"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N109",
+              "source_text": "Diabetes in remission after weight loss",
+              "span": [
+                0,
+                8
+              ],
+              "triggers": [
+                {
+                  "text": "in remission",
+                  "status": "ended"
+                }
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D101",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D101"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        }
+      }
+    },
+    "P102": {
+      "active_alerts": [
+        "R2"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "supported",
+          "evidence": [
+            "D102"
+          ],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D102",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D102"
+              ],
+              "provenance": "structured_record"
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D102",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D102"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D102",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D102"
+              ],
+              "provenance": "structured_record"
+            },
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N114#02",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "N114#02",
+                "N114"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N114",
+              "source_text": "No hypokalemia, but diabetes confirmed",
+              "span": [
+                20,
+                28
+              ],
+              "triggers": []
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N114#02",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "N114#02",
+                "N114"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N114",
+              "source_text": "No hypokalemia, but diabetes confirmed",
+              "span": [
+                20,
+                28
+              ],
+              "triggers": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D102",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D102"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N114#02",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "N114#02",
+                "N114"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N114",
+              "source_text": "No hypokalemia, but diabetes confirmed",
+              "span": [
+                20,
+                28
+              ],
+              "triggers": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D102",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D102"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        }
+      }
+    },
+    "P103": {
+      "active_alerts": [
+        "N2"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D103",
+              "occurred_at": "2026-11-01T09:00:00Z",
+              "evidence": [
+                "D103"
+              ],
+              "provenance": "structured_record"
+            },
+            {
+              "field": "medication.metformin",
+              "exists": true,
+              "value": "started",
+              "unit": null,
+              "source_event_id": "M103",
+              "occurred_at": "2026-11-01T09:00:00Z",
+              "evidence": [
+                "M103"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": true,
+              "value": "started",
+              "unit": null,
+              "source_event_id": "M103",
+              "occurred_at": "2026-11-01T09:00:00Z",
+              "evidence": [
+                "M103"
+              ],
+              "provenance": "structured_record"
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D103",
+              "occurred_at": "2026-11-01T09:00:00Z",
+              "evidence": [
+                "D103"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D103",
+              "occurred_at": "2026-11-01T09:00:00Z",
+              "evidence": [
+                "D103"
+              ],
+              "provenance": "structured_record"
+            },
+            {
+              "field": "note.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "supported",
+          "evidence": [
+            "M103",
+            "N103#01",
+            "N103"
+          ],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": true,
+              "value": "started",
+              "unit": null,
+              "source_event_id": "M103",
+              "occurred_at": "2026-11-01T09:00:00Z",
+              "evidence": [
+                "M103"
+              ],
+              "provenance": "structured_record"
+            },
+            {
+              "field": "note.metformin",
+              "exists": true,
+              "value": "stopped",
+              "unit": null,
+              "source_event_id": "N103#01",
+              "occurred_at": "2026-11-04T09:00:00Z",
+              "evidence": [
+                "N103#01",
+                "N103"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N103",
+              "source_text": "Metformin was discontinued last month due to GI upset",
+              "span": [
+                0,
+                9
+              ],
+              "triggers": [
+                {
+                  "text": "was discontinued",
+                  "status": "ended"
+                }
+              ]
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": true,
+              "value": "historical",
+              "unit": null,
+              "source_event_id": "N103#02",
+              "occurred_at": "2026-11-04T09:00:00Z",
+              "evidence": [
+                "N103#02",
+                "N103"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N103",
+              "source_text": "Previous HbA1c 9.4%",
+              "span": [
+                64,
+                69
+              ],
+              "triggers": [
+                {
+                  "text": "Previous",
+                  "status": "historical"
+                }
+              ]
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": true,
+              "value": 9.4,
+              "unit": "%",
+              "source_event_id": "N103#02",
+              "occurred_at": "2026-11-04T09:00:00Z",
+              "evidence": [
+                "N103#02",
+                "N103"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N103",
+              "source_text": "Previous HbA1c 9.4%",
+              "span": [
+                64,
+                69
+              ],
+              "triggers": [
+                {
+                  "text": "Previous",
+                  "status": "historical"
+                }
+              ]
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D103",
+              "occurred_at": "2026-11-01T09:00:00Z",
+              "evidence": [
+                "D103"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D103",
+              "occurred_at": "2026-11-01T09:00:00Z",
+              "evidence": [
+                "D103"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        }
+      }
+    },
+    "P104": {
+      "active_alerts": [
+        "N3",
+        "N4"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "uncertain",
+              "unit": null,
+              "source_event_id": "N104#01",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N104#01",
+                "N104"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N104",
+              "source_text": "Possible diabetes",
+              "span": [
+                9,
+                17
+              ],
+              "triggers": [
+                {
+                  "text": "Possible",
+                  "status": "uncertain"
+                }
+              ]
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "supported",
+          "evidence": [
+            "N104#02",
+            "N104"
+          ],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N104#02",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N104#02",
+                "N104"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N104",
+              "source_text": "HbA1c 8.6% on point-of-care testing",
+              "span": [
+                19,
+                24
+              ],
+              "triggers": []
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": true,
+              "value": 8.6,
+              "unit": "%",
+              "source_event_id": "N104#02",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N104#02",
+                "N104"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N104",
+              "source_text": "HbA1c 8.6% on point-of-care testing",
+              "span": [
+                19,
+                24
+              ],
+              "triggers": []
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "supported",
+          "evidence": [
+            "N104#01",
+            "N104"
+          ],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "uncertain",
+              "unit": null,
+              "source_event_id": "N104#01",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N104#01",
+                "N104"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N104",
+              "source_text": "Possible diabetes",
+              "span": [
+                9,
+                17
+              ],
+              "triggers": [
+                {
+                  "text": "Possible",
+                  "status": "uncertain"
+                }
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "uncertain",
+              "unit": null,
+              "source_event_id": "N104#01",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N104#01",
+                "N104"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N104",
+              "source_text": "Possible diabetes",
+              "span": [
+                9,
+                17
+              ],
+              "triggers": [
+                {
+                  "text": "Possible",
+                  "status": "uncertain"
+                }
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        }
+      }
+    },
+    "P105": {
+      "active_alerts": [],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "family",
+              "unit": null,
+              "source_event_id": "N105#01",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N105#01",
+                "N105"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N105",
+              "source_text": "Family history of diabetes in mother",
+              "span": [
+                18,
+                26
+              ],
+              "triggers": [
+                {
+                  "text": "Family history of",
+                  "status": "family"
+                }
+              ]
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "family",
+              "unit": null,
+              "source_event_id": "N105#01",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N105#01",
+                "N105"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N105",
+              "source_text": "Family history of diabetes in mother",
+              "span": [
+                18,
+                26
+              ],
+              "triggers": [
+                {
+                  "text": "Family history of",
+                  "status": "family"
+                }
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "family",
+              "unit": null,
+              "source_event_id": "N105#01",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N105#01",
+                "N105"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N105",
+              "source_text": "Family history of diabetes in mother",
+              "span": [
+                18,
+                26
+              ],
+              "triggers": [
+                {
+                  "text": "Family history of",
+                  "status": "family"
+                }
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        }
+      }
+    },
+    "P106": {
+      "active_alerts": [
+        "N1",
+        "R2"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "supported",
+          "evidence": [
+            "D106"
+          ],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D106",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D106"
+              ],
+              "provenance": "structured_record"
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D106",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D106"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "supported",
+          "evidence": [
+            "D106",
+            "N106#02",
+            "N106"
+          ],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D106",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D106"
+              ],
+              "provenance": "structured_record"
+            },
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "negated",
+              "unit": null,
+              "source_event_id": "N106#02",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N106#02",
+                "N106"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N106",
+              "source_text": "Diabetes ruled out",
+              "span": [
+                38,
+                46
+              ],
+              "triggers": [
+                {
+                  "text": "ruled out",
+                  "status": "negated"
+                }
+              ]
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "negated",
+              "unit": null,
+              "source_event_id": "N106#02",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N106#02",
+                "N106"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N106",
+              "source_text": "Diabetes ruled out",
+              "span": [
+                38,
+                46
+              ],
+              "triggers": [
+                {
+                  "text": "ruled out",
+                  "status": "negated"
+                }
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D106",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D106"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "negated",
+              "unit": null,
+              "source_event_id": "N106#02",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N106#02",
+                "N106"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N106",
+              "source_text": "Diabetes ruled out",
+              "span": [
+                38,
+                46
+              ],
+              "triggers": [
+                {
+                  "text": "ruled out",
+                  "status": "negated"
+                }
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D106",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D106"
+              ],
+              "provenance": "structured_record"
+            }
+          ]
+        }
+      }
+    },
+    "P107": {
+      "active_alerts": [
+        "N4"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "uncertain",
+              "unit": null,
+              "source_event_id": "N107#01",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "N107#01",
+                "N107"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N107",
+              "source_text": "Diabetes cannot be ruled out",
+              "span": [
+                0,
+                8
+              ],
+              "triggers": [
+                {
+                  "text": "cannot be ruled out",
+                  "status": "uncertain"
+                }
+              ]
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "supported",
+          "evidence": [
+            "N107#01",
+            "N107"
+          ],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "uncertain",
+              "unit": null,
+              "source_event_id": "N107#01",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "N107#01",
+                "N107"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N107",
+              "source_text": "Diabetes cannot be ruled out",
+              "span": [
+                0,
+                8
+              ],
+              "triggers": [
+                {
+                  "text": "cannot be ruled out",
+                  "status": "uncertain"
+                }
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "uncertain",
+              "unit": null,
+              "source_event_id": "N107#01",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "N107#01",
+                "N107"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N107",
+              "source_text": "Diabetes cannot be ruled out",
+              "span": [
+                0,
+                8
+              ],
+              "triggers": [
+                {
+                  "text": "cannot be ruled out",
+                  "status": "uncertain"
+                }
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        }
+      }
+    },
+    "P108": {
+      "active_alerts": [
+        "N5"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N108#02",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "N108#02",
+                "N108"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N108",
+              "source_text": "Diabetes stable but potassium low at 2.7 mmol/L",
+              "span": [
+                27,
+                35
+              ],
+              "triggers": []
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N108#02",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "N108#02",
+                "N108"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N108",
+              "source_text": "Diabetes stable but potassium low at 2.7 mmol/L",
+              "span": [
+                27,
+                35
+              ],
+              "triggers": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "supported",
+          "evidence": [
+            "N108#02",
+            "N108"
+          ],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N108#02",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "N108#02",
+                "N108"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N108",
+              "source_text": "Diabetes stable but potassium low at 2.7 mmol/L",
+              "span": [
+                27,
+                35
+              ],
+              "triggers": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        }
+      }
+    },
+    "P109": {
+      "active_alerts": [],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.metformin",
+              "exists": true,
+              "value": "negated",
+              "unit": null,
+              "source_event_id": "N110#01",
+              "occurred_at": "2026-11-04T09:00:00Z",
+              "evidence": [
+                "N110#01",
+                "N110"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N110",
+              "source_text": "Patient is not taking metformin",
+              "span": [
+                22,
+                31
+              ],
+              "triggers": [
+                {
+                  "text": "not",
+                  "status": "negated"
+                }
+              ]
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        }
+      }
+    },
+    "P110": {
+      "active_alerts": [],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N111#01",
+              "occurred_at": "2026-11-04T09:00:00Z",
+              "evidence": [
+                "N111#01",
+                "N111",
+                "C111"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N111",
+              "source_text": "Hb A1c 6.1 %",
+              "span": [
+                0,
+                6
+              ],
+              "triggers": []
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": true,
+              "value": 6.1,
+              "unit": "%",
+              "source_event_id": "N111#01",
+              "occurred_at": "2026-11-04T09:00:00Z",
+              "evidence": [
+                "N111#01",
+                "N111",
+                "C111"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N111",
+              "source_text": "Hb A1c 6.1 %",
+              "span": [
+                0,
+                6
+              ],
+              "triggers": []
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        }
+      }
+    },
+    "P111": {
+      "active_alerts": [
+        "N5"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N116#01",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "N116#01",
+                "N116"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N116",
+              "source_text": "Diabetes not well controlled",
+              "span": [
+                31,
+                39
+              ],
+              "triggers": []
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.metformin",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N115#02",
+              "occurred_at": "2026-11-04T09:00:00Z",
+              "evidence": [
+                "N115#02",
+                "N115"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N115",
+              "source_text": "Plan: start Glucophage 500 mg daily",
+              "span": [
+                30,
+                40
+              ],
+              "triggers": []
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N116#01",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "N116#01",
+                "N116"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N116",
+              "source_text": "Diabetes not well controlled",
+              "span": [
+                31,
+                39
+              ],
+              "triggers": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "supported",
+          "evidence": [
+            "N116#01",
+            "N116"
+          ],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N116#01",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "N116#01",
+                "N116"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N116",
+              "source_text": "Diabetes not well controlled",
+              "span": [
+                31,
+                39
+              ],
+              "triggers": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        }
+      }
+    },
+    "P112": {
+      "active_alerts": [],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "negated",
+              "unit": null,
+              "source_event_id": "N117#02",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N117#02",
+                "N117"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N117",
+              "source_text": "Negative for hypertension and diabetes",
+              "span": [
+                30,
+                38
+              ],
+              "triggers": [
+                {
+                  "text": "Negative for",
+                  "status": "negated"
+                }
+              ]
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "negated",
+              "unit": null,
+              "source_event_id": "N117#02",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N117#02",
+                "N117"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N117",
+              "source_text": "Negative for hypertension and diabetes",
+              "span": [
+                30,
+                38
+              ],
+              "triggers": [
+                {
+                  "text": "Negative for",
+                  "status": "negated"
+                }
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": true,
+              "value": "negated",
+              "unit": null,
+              "source_event_id": "N117#02",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N117#02",
+                "N117"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N117",
+              "source_text": "Negative for hypertension and diabetes",
+              "span": [
+                30,
+                38
+              ],
+              "triggers": [
+                {
+                  "text": "Negative for",
+                  "status": "negated"
+                }
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        }
+      }
+    },
+    "P113": {
+      "active_alerts": [],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N1": {
+          "description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N2": {
+          "description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "note.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N3": {
+          "description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.HbA1c",
+              "exists": true,
+              "value": "affirmed",
+              "unit": null,
+              "source_event_id": "N119#02",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N119#02",
+                "N119"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N119",
+              "source_text": "HbA1c improved to 6.8%",
+              "span": [
+                22,
+                27
+              ],
+              "triggers": []
+            },
+            {
+              "field": "note_value.HbA1c",
+              "exists": true,
+              "value": 6.8,
+              "unit": "%",
+              "source_event_id": "N119#02",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "N119#02",
+                "N119"
+              ],
+              "provenance": "note_extraction",
+              "derived_from": "N119",
+              "source_text": "HbA1c improved to 6.8%",
+              "span": [
+                22,
+                27
+              ],
+              "triggers": []
+            },
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N4": {
+          "description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "N5": {
+          "description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "note.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "transitions": [
+    {
+      "arrival_sequence": 1,
+      "trigger_event_id": "D101",
+      "trigger_was_duplicate": false,
+      "patient_id": "P101",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "fired",
+      "evidence": [
+        "D101"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D101",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D101"
+          ],
+          "provenance": "structured_record"
+        },
+        {
+          "field": "medication.metformin",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 2,
+      "trigger_event_id": "M101",
+      "trigger_was_duplicate": false,
+      "patient_id": "P101",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "cleared",
+      "evidence": [],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D101",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D101"
+          ],
+          "provenance": "structured_record"
+        },
+        {
+          "field": "medication.metformin",
+          "exists": true,
+          "value": "started",
+          "unit": null,
+          "source_event_id": "M101",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "M101"
+          ],
+          "provenance": "structured_record"
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 4,
+      "trigger_event_id": "D102",
+      "trigger_was_duplicate": false,
+      "patient_id": "P102",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "fired",
+      "evidence": [
+        "D102"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D102",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D102"
+          ],
+          "provenance": "structured_record"
+        },
+        {
+          "field": "medication.metformin",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 5,
+      "trigger_event_id": "N102",
+      "trigger_was_duplicate": false,
+      "patient_id": "P102",
+      "rule_id": "N1",
+      "rule_description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+      "transition": "fired",
+      "evidence": [
+        "D102",
+        "N102#01",
+        "N102"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D102",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D102"
+          ],
+          "provenance": "structured_record"
+        },
+        {
+          "field": "note.diabetes",
+          "exists": true,
+          "value": "negated",
+          "unit": null,
+          "source_event_id": "N102#01",
+          "occurred_at": "2026-11-03T09:00:00Z",
+          "evidence": [
+            "N102#01",
+            "N102"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N102",
+          "source_text": "Patient denies diabetes",
+          "span": [
+            15,
+            23
+          ],
+          "triggers": [
+            {
+              "text": "denies",
+              "status": "negated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 6,
+      "trigger_event_id": "D103",
+      "trigger_was_duplicate": false,
+      "patient_id": "P103",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "fired",
+      "evidence": [
+        "D103"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D103",
+          "occurred_at": "2026-11-01T09:00:00Z",
+          "evidence": [
+            "D103"
+          ],
+          "provenance": "structured_record"
+        },
+        {
+          "field": "medication.metformin",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 7,
+      "trigger_event_id": "M103",
+      "trigger_was_duplicate": false,
+      "patient_id": "P103",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "cleared",
+      "evidence": [],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D103",
+          "occurred_at": "2026-11-01T09:00:00Z",
+          "evidence": [
+            "D103"
+          ],
+          "provenance": "structured_record"
+        },
+        {
+          "field": "medication.metformin",
+          "exists": true,
+          "value": "started",
+          "unit": null,
+          "source_event_id": "M103",
+          "occurred_at": "2026-11-01T09:00:00Z",
+          "evidence": [
+            "M103"
+          ],
+          "provenance": "structured_record"
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 8,
+      "trigger_event_id": "N103",
+      "trigger_was_duplicate": false,
+      "patient_id": "P103",
+      "rule_id": "N2",
+      "rule_description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+      "transition": "fired",
+      "evidence": [
+        "M103",
+        "N103#01",
+        "N103"
+      ],
+      "facts": [
+        {
+          "field": "medication.metformin",
+          "exists": true,
+          "value": "started",
+          "unit": null,
+          "source_event_id": "M103",
+          "occurred_at": "2026-11-01T09:00:00Z",
+          "evidence": [
+            "M103"
+          ],
+          "provenance": "structured_record"
+        },
+        {
+          "field": "note.metformin",
+          "exists": true,
+          "value": "stopped",
+          "unit": null,
+          "source_event_id": "N103#01",
+          "occurred_at": "2026-11-04T09:00:00Z",
+          "evidence": [
+            "N103#01",
+            "N103"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N103",
+          "source_text": "Metformin was discontinued last month due to GI upset",
+          "span": [
+            0,
+            9
+          ],
+          "triggers": [
+            {
+              "text": "was discontinued",
+              "status": "ended"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 9,
+      "trigger_event_id": "N104",
+      "trigger_was_duplicate": false,
+      "patient_id": "P104",
+      "rule_id": "N3",
+      "rule_description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+      "transition": "fired",
+      "evidence": [
+        "N104#02",
+        "N104"
+      ],
+      "facts": [
+        {
+          "field": "note.HbA1c",
+          "exists": true,
+          "value": "affirmed",
+          "unit": null,
+          "source_event_id": "N104#02",
+          "occurred_at": "2026-11-05T09:00:00Z",
+          "evidence": [
+            "N104#02",
+            "N104"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N104",
+          "source_text": "HbA1c 8.6% on point-of-care testing",
+          "span": [
+            19,
+            24
+          ],
+          "triggers": []
+        },
+        {
+          "field": "note_value.HbA1c",
+          "exists": true,
+          "value": 8.6,
+          "unit": "%",
+          "source_event_id": "N104#02",
+          "occurred_at": "2026-11-05T09:00:00Z",
+          "evidence": [
+            "N104#02",
+            "N104"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N104",
+          "source_text": "HbA1c 8.6% on point-of-care testing",
+          "span": [
+            19,
+            24
+          ],
+          "triggers": []
+        },
+        {
+          "field": "latest.HbA1c",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 9,
+      "trigger_event_id": "N104",
+      "trigger_was_duplicate": false,
+      "patient_id": "P104",
+      "rule_id": "N4",
+      "rule_description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+      "transition": "fired",
+      "evidence": [
+        "N104#01",
+        "N104"
+      ],
+      "facts": [
+        {
+          "field": "note.diabetes",
+          "exists": true,
+          "value": "uncertain",
+          "unit": null,
+          "source_event_id": "N104#01",
+          "occurred_at": "2026-11-05T09:00:00Z",
+          "evidence": [
+            "N104#01",
+            "N104"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N104",
+          "source_text": "Possible diabetes",
+          "span": [
+            9,
+            17
+          ],
+          "triggers": [
+            {
+              "text": "Possible",
+              "status": "uncertain"
+            }
+          ]
+        },
+        {
+          "field": "diagnosis.diabetes",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 11,
+      "trigger_event_id": "D106",
+      "trigger_was_duplicate": false,
+      "patient_id": "P106",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "fired",
+      "evidence": [
+        "D106"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D106",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D106"
+          ],
+          "provenance": "structured_record"
+        },
+        {
+          "field": "medication.metformin",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 12,
+      "trigger_event_id": "N106",
+      "trigger_was_duplicate": false,
+      "patient_id": "P106",
+      "rule_id": "N1",
+      "rule_description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+      "transition": "fired",
+      "evidence": [
+        "D106",
+        "N106#02",
+        "N106"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D106",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D106"
+          ],
+          "provenance": "structured_record"
+        },
+        {
+          "field": "note.diabetes",
+          "exists": true,
+          "value": "negated",
+          "unit": null,
+          "source_event_id": "N106#02",
+          "occurred_at": "2026-11-05T09:00:00Z",
+          "evidence": [
+            "N106#02",
+            "N106"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N106",
+          "source_text": "Diabetes ruled out",
+          "span": [
+            38,
+            46
+          ],
+          "triggers": [
+            {
+              "text": "ruled out",
+              "status": "negated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 13,
+      "trigger_event_id": "N107",
+      "trigger_was_duplicate": false,
+      "patient_id": "P107",
+      "rule_id": "N4",
+      "rule_description": "Uncertain: notes suspect diabetes but there is no structured diagnosis",
+      "transition": "fired",
+      "evidence": [
+        "N107#01",
+        "N107"
+      ],
+      "facts": [
+        {
+          "field": "note.diabetes",
+          "exists": true,
+          "value": "uncertain",
+          "unit": null,
+          "source_event_id": "N107#01",
+          "occurred_at": "2026-11-06T09:00:00Z",
+          "evidence": [
+            "N107#01",
+            "N107"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N107",
+          "source_text": "Diabetes cannot be ruled out",
+          "span": [
+            0,
+            8
+          ],
+          "triggers": [
+            {
+              "text": "cannot be ruled out",
+              "status": "uncertain"
+            }
+          ]
+        },
+        {
+          "field": "diagnosis.diabetes",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 14,
+      "trigger_event_id": "N108",
+      "trigger_was_duplicate": false,
+      "patient_id": "P108",
+      "rule_id": "N5",
+      "rule_description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+      "transition": "fired",
+      "evidence": [
+        "N108#02",
+        "N108"
+      ],
+      "facts": [
+        {
+          "field": "note.diabetes",
+          "exists": true,
+          "value": "affirmed",
+          "unit": null,
+          "source_event_id": "N108#02",
+          "occurred_at": "2026-11-06T09:00:00Z",
+          "evidence": [
+            "N108#02",
+            "N108"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N108",
+          "source_text": "Diabetes stable but potassium low at 2.7 mmol/L",
+          "span": [
+            27,
+            35
+          ],
+          "triggers": []
+        },
+        {
+          "field": "diagnosis.diabetes",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 15,
+      "trigger_event_id": "N109",
+      "trigger_was_duplicate": false,
+      "patient_id": "P101",
+      "rule_id": "N2",
+      "rule_description": "Contradiction: structured record has metformin started, latest note says it was stopped",
+      "transition": "fired",
+      "evidence": [
+        "M101",
+        "N109#02",
+        "N109"
+      ],
+      "facts": [
+        {
+          "field": "medication.metformin",
+          "exists": true,
+          "value": "started",
+          "unit": null,
+          "source_event_id": "M101",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "M101"
+          ],
+          "provenance": "structured_record"
+        },
+        {
+          "field": "note.metformin",
+          "exists": true,
+          "value": "stopped",
+          "unit": null,
+          "source_event_id": "N109#02",
+          "occurred_at": "2026-11-08T09:00:00Z",
+          "evidence": [
+            "N109#02",
+            "N109"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N109",
+          "source_text": "Metformin stopped",
+          "span": [
+            41,
+            50
+          ],
+          "triggers": [
+            {
+              "text": "stopped",
+              "status": "ended"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 17,
+      "trigger_event_id": "N111",
+      "trigger_was_duplicate": false,
+      "patient_id": "P110",
+      "rule_id": "N3",
+      "rule_description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+      "transition": "fired",
+      "evidence": [
+        "N111#01",
+        "N111"
+      ],
+      "facts": [
+        {
+          "field": "note.HbA1c",
+          "exists": true,
+          "value": "affirmed",
+          "unit": null,
+          "source_event_id": "N111#01",
+          "occurred_at": "2026-11-04T09:00:00Z",
+          "evidence": [
+            "N111#01",
+            "N111"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N111",
+          "source_text": "Hb A1c 10.1 %",
+          "span": [
+            0,
+            6
+          ],
+          "triggers": []
+        },
+        {
+          "field": "note_value.HbA1c",
+          "exists": true,
+          "value": 10.1,
+          "unit": "%",
+          "source_event_id": "N111#01",
+          "occurred_at": "2026-11-04T09:00:00Z",
+          "evidence": [
+            "N111#01",
+            "N111"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N111",
+          "source_text": "Hb A1c 10.1 %",
+          "span": [
+            0,
+            6
+          ],
+          "triggers": []
+        },
+        {
+          "field": "latest.HbA1c",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 18,
+      "trigger_event_id": "C111",
+      "trigger_was_duplicate": false,
+      "patient_id": "P110",
+      "rule_id": "N3",
+      "rule_description": "Missing evidence: note reports a current HbA1c >= 8% but no structured HbA1c result exists",
+      "transition": "cleared",
+      "evidence": [],
+      "facts": [
+        {
+          "field": "note.HbA1c",
+          "exists": true,
+          "value": "affirmed",
+          "unit": null,
+          "source_event_id": "N111#01",
+          "occurred_at": "2026-11-04T09:00:00Z",
+          "evidence": [
+            "N111#01",
+            "N111",
+            "C111"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N111",
+          "source_text": "Hb A1c 6.1 %",
+          "span": [
+            0,
+            6
+          ],
+          "triggers": []
+        },
+        {
+          "field": "note_value.HbA1c",
+          "exists": true,
+          "value": 6.1,
+          "unit": "%",
+          "source_event_id": "N111#01",
+          "occurred_at": "2026-11-04T09:00:00Z",
+          "evidence": [
+            "N111#01",
+            "N111",
+            "C111"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N111",
+          "source_text": "Hb A1c 6.1 %",
+          "span": [
+            0,
+            6
+          ],
+          "triggers": []
+        },
+        {
+          "field": "latest.HbA1c",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 20,
+      "trigger_event_id": "N114",
+      "trigger_was_duplicate": false,
+      "patient_id": "P102",
+      "rule_id": "N1",
+      "rule_description": "Contradiction: structured diagnosis says diabetes is active, latest note negates it",
+      "transition": "cleared",
+      "evidence": [],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D102",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D102"
+          ],
+          "provenance": "structured_record"
+        },
+        {
+          "field": "note.diabetes",
+          "exists": true,
+          "value": "affirmed",
+          "unit": null,
+          "source_event_id": "N114#02",
+          "occurred_at": "2026-11-06T09:00:00Z",
+          "evidence": [
+            "N114#02",
+            "N114"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N114",
+          "source_text": "No hypokalemia, but diabetes confirmed",
+          "span": [
+            20,
+            28
+          ],
+          "triggers": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 21,
+      "trigger_event_id": "N115",
+      "trigger_was_duplicate": false,
+      "patient_id": "P111",
+      "rule_id": "N5",
+      "rule_description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+      "transition": "fired",
+      "evidence": [
+        "N115#01",
+        "N115"
+      ],
+      "facts": [
+        {
+          "field": "note.diabetes",
+          "exists": true,
+          "value": "affirmed",
+          "unit": null,
+          "source_event_id": "N115#01",
+          "occurred_at": "2026-11-04T09:00:00Z",
+          "evidence": [
+            "N115#01",
+            "N115"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N115",
+          "source_text": "Assessment: T2DM",
+          "span": [
+            12,
+            16
+          ],
+          "triggers": []
+        },
+        {
+          "field": "diagnosis.diabetes",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 22,
+      "trigger_event_id": "N116",
+      "trigger_was_duplicate": false,
+      "patient_id": "P111",
+      "rule_id": "N5",
+      "rule_description": "Missing evidence: notes affirm diabetes but there is no structured diagnosis",
+      "transition": "evidence_updated",
+      "evidence": [
+        "N116#01",
+        "N116"
+      ],
+      "facts": [
+        {
+          "field": "note.diabetes",
+          "exists": true,
+          "value": "affirmed",
+          "unit": null,
+          "source_event_id": "N116#01",
+          "occurred_at": "2026-11-06T09:00:00Z",
+          "evidence": [
+            "N116#01",
+            "N116"
+          ],
+          "provenance": "note_extraction",
+          "derived_from": "N116",
+          "source_text": "Diabetes not well controlled",
+          "span": [
+            31,
+            39
+          ],
+          "triggers": []
+        },
+        {
+          "field": "diagnosis.diabetes",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "data_quality_issues": []
+}

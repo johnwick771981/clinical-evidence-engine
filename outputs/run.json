@@ -1,0 +1,1914 @@
+{
+  "final_state": {
+    "P001": {
+      "active_alerts": [],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": 5.5,
+              "unit": "%",
+              "source_event_id": "L01",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "L01",
+                "C01"
+              ]
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D01",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D01"
+              ]
+            },
+            {
+              "field": "medication.metformin",
+              "exists": true,
+              "value": "started",
+              "unit": null,
+              "source_event_id": "M01",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "M01"
+              ]
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": 5.5,
+              "unit": "%",
+              "source_event_id": "L01",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "L01",
+                "C01"
+              ]
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": true,
+              "value": "started",
+              "unit": null,
+              "source_event_id": "M01",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "M01"
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D01",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D01"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "P002": {
+      "active_alerts": [
+        "R1",
+        "R2"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "supported",
+          "evidence": [
+            "L02"
+          ],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": 9,
+              "unit": "%",
+              "source_event_id": "L02",
+              "occurred_at": "2026-11-03T09:00:00Z",
+              "evidence": [
+                "L02"
+              ]
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "supported",
+          "evidence": [
+            "D02"
+          ],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D02",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D02"
+              ]
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": 9,
+              "unit": "%",
+              "source_event_id": "L02",
+              "occurred_at": "2026-11-03T09:00:00Z",
+              "evidence": [
+                "L02"
+              ]
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D02",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D02"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "P003": {
+      "active_alerts": [
+        "R2"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": 6,
+              "unit": "%",
+              "source_event_id": "L03",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "L03",
+                "C03"
+              ]
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "supported",
+          "evidence": [
+            "D03"
+          ],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D03",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D03"
+              ]
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": 6,
+              "unit": "%",
+              "source_event_id": "L03",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "L03",
+                "C03"
+              ]
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D03",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D03"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "P004": {
+      "active_alerts": [],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D04",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D04"
+              ]
+            },
+            {
+              "field": "medication.metformin",
+              "exists": true,
+              "value": "started",
+              "unit": null,
+              "source_event_id": "M04C",
+              "occurred_at": "2026-11-07T09:00:00Z",
+              "evidence": [
+                "M04C"
+              ]
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": true,
+              "value": "started",
+              "unit": null,
+              "source_event_id": "M04C",
+              "occurred_at": "2026-11-07T09:00:00Z",
+              "evidence": [
+                "M04C"
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D04",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D04"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "P005": {
+      "active_alerts": [
+        "R1"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "supported",
+          "evidence": [
+            "L05"
+          ],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": 8,
+              "unit": "%",
+              "source_event_id": "L05",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "L05"
+              ]
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "resolved",
+              "unit": null,
+              "source_event_id": "D05B",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "D05B"
+              ]
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": 8,
+              "unit": "%",
+              "source_event_id": "L05",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "L05"
+              ]
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "resolved",
+              "unit": null,
+              "source_event_id": "D05B",
+              "occurred_at": "2026-11-05T09:00:00Z",
+              "evidence": [
+                "D05B"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "P006": {
+      "active_alerts": [
+        "R2",
+        "R4"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": null,
+              "unit": "%",
+              "source_event_id": "L06",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "L06"
+              ]
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "supported",
+          "evidence": [
+            "D06"
+          ],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D06",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D06"
+              ]
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "supported",
+          "evidence": [
+            "L06"
+          ],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": null,
+              "unit": "%",
+              "source_event_id": "L06",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "L06"
+              ]
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D06",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D06"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "P007": {
+      "active_alerts": [
+        "R2"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": 6,
+              "unit": "%",
+              "source_event_id": "L07B",
+              "occurred_at": "2026-11-08T09:00:00Z",
+              "evidence": [
+                "L07B"
+              ]
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "supported",
+          "evidence": [
+            "D07"
+          ],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D07",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D07"
+              ]
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": 6,
+              "unit": "%",
+              "source_event_id": "L07B",
+              "occurred_at": "2026-11-08T09:00:00Z",
+              "evidence": [
+                "L07B"
+              ]
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D07",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D07"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "P008": {
+      "active_alerts": [],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": true,
+              "value": 4.1,
+              "unit": "mmol/L",
+              "source_event_id": "L08B",
+              "occurred_at": "2026-11-06T09:00:00Z",
+              "evidence": [
+                "L08B"
+              ]
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        }
+      }
+    },
+    "P009": {
+      "active_alerts": [
+        "R3",
+        "R5"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "resolved",
+              "unit": null,
+              "source_event_id": "D09",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D09"
+              ]
+            },
+            {
+              "field": "medication.metformin",
+              "exists": true,
+              "value": "started",
+              "unit": null,
+              "source_event_id": "M09",
+              "occurred_at": "2026-11-03T09:00:00Z",
+              "evidence": [
+                "M09"
+              ]
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "supported",
+          "evidence": [
+            "L09"
+          ],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": true,
+              "value": 2.9,
+              "unit": "mmol/L",
+              "source_event_id": "L09",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "L09"
+              ]
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "supported",
+          "evidence": [
+            "M09",
+            "D09"
+          ],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": true,
+              "value": "started",
+              "unit": null,
+              "source_event_id": "M09",
+              "occurred_at": "2026-11-03T09:00:00Z",
+              "evidence": [
+                "M09"
+              ]
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "resolved",
+              "unit": null,
+              "source_event_id": "D09",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D09"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "P010": {
+      "active_alerts": [
+        "R1",
+        "R2"
+      ],
+      "rules": {
+        "R1": {
+          "description": "Latest HbA1c >= 8%",
+          "status": "supported",
+          "evidence": [
+            "L10",
+            "C10",
+            "C10B"
+          ],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": 8.2,
+              "unit": "%",
+              "source_event_id": "L10",
+              "occurred_at": "2026-11-03T09:00:00Z",
+              "evidence": [
+                "L10",
+                "C10",
+                "C10B"
+              ]
+            }
+          ]
+        },
+        "R2": {
+          "description": "Active diabetes and no active metformin",
+          "status": "supported",
+          "evidence": [
+            "D10"
+          ],
+          "facts": [
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D10",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D10"
+              ]
+            },
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R3": {
+          "description": "Latest potassium < 3 mmol/L",
+          "status": "insufficient_evidence",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.potassium",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            }
+          ]
+        },
+        "R4": {
+          "description": "Latest HbA1c has missing value",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "latest.HbA1c",
+              "exists": true,
+              "value": 8.2,
+              "unit": "%",
+              "source_event_id": "L10",
+              "occurred_at": "2026-11-03T09:00:00Z",
+              "evidence": [
+                "L10",
+                "C10",
+                "C10B"
+              ]
+            }
+          ]
+        },
+        "R5": {
+          "description": "Active metformin and explicitly resolved diabetes",
+          "status": "not_met",
+          "evidence": [],
+          "facts": [
+            {
+              "field": "medication.metformin",
+              "exists": false,
+              "value": null,
+              "unit": null,
+              "source_event_id": null,
+              "occurred_at": null,
+              "evidence": []
+            },
+            {
+              "field": "diagnosis.diabetes",
+              "exists": true,
+              "value": "active",
+              "unit": null,
+              "source_event_id": "D10",
+              "occurred_at": "2026-11-02T09:00:00Z",
+              "evidence": [
+                "D10"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "transitions": [
+    {
+      "arrival_sequence": 11,
+      "trigger_event_id": "L01",
+      "trigger_was_duplicate": false,
+      "patient_id": "P001",
+      "rule_id": "R1",
+      "rule_description": "Latest HbA1c >= 8%",
+      "transition": "fired",
+      "evidence": [
+        "L01"
+      ],
+      "facts": [
+        {
+          "field": "latest.HbA1c",
+          "exists": true,
+          "value": 8.5,
+          "unit": "%",
+          "source_event_id": "L01",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "L01"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 12,
+      "trigger_event_id": "D01",
+      "trigger_was_duplicate": false,
+      "patient_id": "P001",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "fired",
+      "evidence": [
+        "D01"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D01",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D01"
+          ]
+        },
+        {
+          "field": "medication.metformin",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 13,
+      "trigger_event_id": "M01",
+      "trigger_was_duplicate": false,
+      "patient_id": "P001",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "cleared",
+      "evidence": [],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D01",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D01"
+          ]
+        },
+        {
+          "field": "medication.metformin",
+          "exists": true,
+          "value": "started",
+          "unit": null,
+          "source_event_id": "M01",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "M01"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 14,
+      "trigger_event_id": "C01",
+      "trigger_was_duplicate": false,
+      "patient_id": "P001",
+      "rule_id": "R1",
+      "rule_description": "Latest HbA1c >= 8%",
+      "transition": "cleared",
+      "evidence": [],
+      "facts": [
+        {
+          "field": "latest.HbA1c",
+          "exists": true,
+          "value": 5.5,
+          "unit": "%",
+          "source_event_id": "L01",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "L01",
+            "C01"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 15,
+      "trigger_event_id": "L02",
+      "trigger_was_duplicate": false,
+      "patient_id": "P002",
+      "rule_id": "R1",
+      "rule_description": "Latest HbA1c >= 8%",
+      "transition": "fired",
+      "evidence": [
+        "L02"
+      ],
+      "facts": [
+        {
+          "field": "latest.HbA1c",
+          "exists": true,
+          "value": 9,
+          "unit": "%",
+          "source_event_id": "L02",
+          "occurred_at": "2026-11-03T09:00:00Z",
+          "evidence": [
+            "L02"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 17,
+      "trigger_event_id": "D02",
+      "trigger_was_duplicate": false,
+      "patient_id": "P002",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "fired",
+      "evidence": [
+        "D02"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D02",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D02"
+          ]
+        },
+        {
+          "field": "medication.metformin",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 20,
+      "trigger_event_id": "D03",
+      "trigger_was_duplicate": false,
+      "patient_id": "P003",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "fired",
+      "evidence": [
+        "D03"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D03",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D03"
+          ]
+        },
+        {
+          "field": "medication.metformin",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 23,
+      "trigger_event_id": "D04",
+      "trigger_was_duplicate": false,
+      "patient_id": "P004",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "fired",
+      "evidence": [
+        "D04",
+        "M04B"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D04",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D04"
+          ]
+        },
+        {
+          "field": "medication.metformin",
+          "exists": true,
+          "value": "stopped",
+          "unit": null,
+          "source_event_id": "M04B",
+          "occurred_at": "2026-11-05T09:00:00Z",
+          "evidence": [
+            "M04B"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 24,
+      "trigger_event_id": "M04C",
+      "trigger_was_duplicate": false,
+      "patient_id": "P004",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "cleared",
+      "evidence": [],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D04",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D04"
+          ]
+        },
+        {
+          "field": "medication.metformin",
+          "exists": true,
+          "value": "started",
+          "unit": null,
+          "source_event_id": "M04C",
+          "occurred_at": "2026-11-07T09:00:00Z",
+          "evidence": [
+            "M04C"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 25,
+      "trigger_event_id": "D05A",
+      "trigger_was_duplicate": false,
+      "patient_id": "P005",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "fired",
+      "evidence": [
+        "D05A"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D05A",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D05A"
+          ]
+        },
+        {
+          "field": "medication.metformin",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 26,
+      "trigger_event_id": "D05B",
+      "trigger_was_duplicate": false,
+      "patient_id": "P005",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "cleared",
+      "evidence": [],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "resolved",
+          "unit": null,
+          "source_event_id": "D05B",
+          "occurred_at": "2026-11-05T09:00:00Z",
+          "evidence": [
+            "D05B"
+          ]
+        },
+        {
+          "field": "medication.metformin",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 27,
+      "trigger_event_id": "L05",
+      "trigger_was_duplicate": false,
+      "patient_id": "P005",
+      "rule_id": "R1",
+      "rule_description": "Latest HbA1c >= 8%",
+      "transition": "fired",
+      "evidence": [
+        "L05"
+      ],
+      "facts": [
+        {
+          "field": "latest.HbA1c",
+          "exists": true,
+          "value": 8,
+          "unit": "%",
+          "source_event_id": "L05",
+          "occurred_at": "2026-11-06T09:00:00Z",
+          "evidence": [
+            "L05"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 28,
+      "trigger_event_id": "L06",
+      "trigger_was_duplicate": false,
+      "patient_id": "P006",
+      "rule_id": "R4",
+      "rule_description": "Latest HbA1c has missing value",
+      "transition": "fired",
+      "evidence": [
+        "L06"
+      ],
+      "facts": [
+        {
+          "field": "latest.HbA1c",
+          "exists": true,
+          "value": null,
+          "unit": "%",
+          "source_event_id": "L06",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "L06"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 29,
+      "trigger_event_id": "D06",
+      "trigger_was_duplicate": false,
+      "patient_id": "P006",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "fired",
+      "evidence": [
+        "D06"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D06",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D06"
+          ]
+        },
+        {
+          "field": "medication.metformin",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 32,
+      "trigger_event_id": "D07",
+      "trigger_was_duplicate": false,
+      "patient_id": "P007",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "fired",
+      "evidence": [
+        "D07"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D07",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D07"
+          ]
+        },
+        {
+          "field": "medication.metformin",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 33,
+      "trigger_event_id": "L08",
+      "trigger_was_duplicate": false,
+      "patient_id": "P008",
+      "rule_id": "R3",
+      "rule_description": "Latest potassium < 3 mmol/L",
+      "transition": "fired",
+      "evidence": [
+        "L08"
+      ],
+      "facts": [
+        {
+          "field": "latest.potassium",
+          "exists": true,
+          "value": 2.8,
+          "unit": "mmol/L",
+          "source_event_id": "L08",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "L08"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 34,
+      "trigger_event_id": "L08B",
+      "trigger_was_duplicate": false,
+      "patient_id": "P008",
+      "rule_id": "R3",
+      "rule_description": "Latest potassium < 3 mmol/L",
+      "transition": "cleared",
+      "evidence": [],
+      "facts": [
+        {
+          "field": "latest.potassium",
+          "exists": true,
+          "value": 4.1,
+          "unit": "mmol/L",
+          "source_event_id": "L08B",
+          "occurred_at": "2026-11-06T09:00:00Z",
+          "evidence": [
+            "L08B"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 35,
+      "trigger_event_id": "L09",
+      "trigger_was_duplicate": false,
+      "patient_id": "P009",
+      "rule_id": "R3",
+      "rule_description": "Latest potassium < 3 mmol/L",
+      "transition": "fired",
+      "evidence": [
+        "L09"
+      ],
+      "facts": [
+        {
+          "field": "latest.potassium",
+          "exists": true,
+          "value": 2.9,
+          "unit": "mmol/L",
+          "source_event_id": "L09",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "L09"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 37,
+      "trigger_event_id": "D09",
+      "trigger_was_duplicate": false,
+      "patient_id": "P009",
+      "rule_id": "R5",
+      "rule_description": "Active metformin and explicitly resolved diabetes",
+      "transition": "fired",
+      "evidence": [
+        "M09",
+        "D09"
+      ],
+      "facts": [
+        {
+          "field": "medication.metformin",
+          "exists": true,
+          "value": "started",
+          "unit": null,
+          "source_event_id": "M09",
+          "occurred_at": "2026-11-03T09:00:00Z",
+          "evidence": [
+            "M09"
+          ]
+        },
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "resolved",
+          "unit": null,
+          "source_event_id": "D09",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D09"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 38,
+      "trigger_event_id": "D10",
+      "trigger_was_duplicate": false,
+      "patient_id": "P010",
+      "rule_id": "R2",
+      "rule_description": "Active diabetes and no active metformin",
+      "transition": "fired",
+      "evidence": [
+        "D10"
+      ],
+      "facts": [
+        {
+          "field": "diagnosis.diabetes",
+          "exists": true,
+          "value": "active",
+          "unit": null,
+          "source_event_id": "D10",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "evidence": [
+            "D10"
+          ]
+        },
+        {
+          "field": "medication.metformin",
+          "exists": false,
+          "value": null,
+          "unit": null,
+          "source_event_id": null,
+          "occurred_at": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 39,
+      "trigger_event_id": "L10",
+      "trigger_was_duplicate": false,
+      "patient_id": "P010",
+      "rule_id": "R1",
+      "rule_description": "Latest HbA1c >= 8%",
+      "transition": "fired",
+      "evidence": [
+        "L10"
+      ],
+      "facts": [
+        {
+          "field": "latest.HbA1c",
+          "exists": true,
+          "value": 8,
+          "unit": "%",
+          "source_event_id": "L10",
+          "occurred_at": "2026-11-03T09:00:00Z",
+          "evidence": [
+            "L10"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 40,
+      "trigger_event_id": "C10",
+      "trigger_was_duplicate": false,
+      "patient_id": "P010",
+      "rule_id": "R1",
+      "rule_description": "Latest HbA1c >= 8%",
+      "transition": "cleared",
+      "evidence": [],
+      "facts": [
+        {
+          "field": "latest.HbA1c",
+          "exists": true,
+          "value": null,
+          "unit": "%",
+          "source_event_id": "L10",
+          "occurred_at": "2026-11-03T09:00:00Z",
+          "evidence": [
+            "L10",
+            "C10"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 40,
+      "trigger_event_id": "C10",
+      "trigger_was_duplicate": false,
+      "patient_id": "P010",
+      "rule_id": "R4",
+      "rule_description": "Latest HbA1c has missing value",
+      "transition": "fired",
+      "evidence": [
+        "L10",
+        "C10"
+      ],
+      "facts": [
+        {
+          "field": "latest.HbA1c",
+          "exists": true,
+          "value": null,
+          "unit": "%",
+          "source_event_id": "L10",
+          "occurred_at": "2026-11-03T09:00:00Z",
+          "evidence": [
+            "L10",
+            "C10"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 41,
+      "trigger_event_id": "C10B",
+      "trigger_was_duplicate": false,
+      "patient_id": "P010",
+      "rule_id": "R1",
+      "rule_description": "Latest HbA1c >= 8%",
+      "transition": "fired",
+      "evidence": [
+        "L10",
+        "C10",
+        "C10B"
+      ],
+      "facts": [
+        {
+          "field": "latest.HbA1c",
+          "exists": true,
+          "value": 8.2,
+          "unit": "%",
+          "source_event_id": "L10",
+          "occurred_at": "2026-11-03T09:00:00Z",
+          "evidence": [
+            "L10",
+            "C10",
+            "C10B"
+          ]
+        }
+      ]
+    },
+    {
+      "arrival_sequence": 41,
+      "trigger_event_id": "C10B",
+      "trigger_was_duplicate": false,
+      "patient_id": "P010",
+      "rule_id": "R4",
+      "rule_description": "Latest HbA1c has missing value",
+      "transition": "cleared",
+      "evidence": [],
+      "facts": [
+        {
+          "field": "latest.HbA1c",
+          "exists": true,
+          "value": 8.2,
+          "unit": "%",
+          "source_event_id": "L10",
+          "occurred_at": "2026-11-03T09:00:00Z",
+          "evidence": [
+            "L10",
+            "C10",
+            "C10B"
+          ]
+        }
+      ]
+    }
+  ],
+  "data_quality_issues": [
+    {
+      "type": "duplicate",
+      "event_id": "L02",
+      "arrival_sequence": 16,
+      "kept_arrival_sequence": 15
+    }
+  ]
+}

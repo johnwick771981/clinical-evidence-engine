@@ -1,0 +1,60 @@
+{
+  "_note": "Hand-labelled from README.md rules and clinical_events.json, independently of the engine output.",
+  "facts": {
+    "P001": {"latest.HbA1c": [5.5, ["L01", "C01"]], "latest.potassium": null, "diagnosis.diabetes": ["active", ["D01"]], "medication.metformin": ["started", ["M01"]]},
+    "P002": {"latest.HbA1c": [9, ["L02"]], "latest.potassium": null, "diagnosis.diabetes": ["active", ["D02"]], "medication.metformin": null},
+    "P003": {"latest.HbA1c": [6, ["L03", "C03"]], "latest.potassium": null, "diagnosis.diabetes": ["active", ["D03"]], "medication.metformin": null},
+    "P004": {"latest.HbA1c": null, "latest.potassium": null, "diagnosis.diabetes": ["active", ["D04"]], "medication.metformin": ["started", ["M04C"]]},
+    "P005": {"latest.HbA1c": [8, ["L05"]], "latest.potassium": null, "diagnosis.diabetes": ["resolved", ["D05B"]], "medication.metformin": null},
+    "P006": {"latest.HbA1c": [null, ["L06"]], "latest.potassium": null, "diagnosis.diabetes": ["active", ["D06"]], "medication.metformin": null},
+    "P007": {"latest.HbA1c": [6, ["L07B"]], "latest.potassium": null, "diagnosis.diabetes": ["active", ["D07"]], "medication.metformin": null},
+    "P008": {"latest.HbA1c": null, "latest.potassium": [4.1, ["L08B"]], "diagnosis.diabetes": null, "medication.metformin": null},
+    "P009": {"latest.HbA1c": null, "latest.potassium": [2.9, ["L09"]], "diagnosis.diabetes": ["resolved", ["D09"]], "medication.metformin": ["started", ["M09"]]},
+    "P010": {"latest.HbA1c": [8.2, ["L10", "C10", "C10B"]], "latest.potassium": null, "diagnosis.diabetes": ["active", ["D10"]], "medication.metformin": null}
+  },
+  "final_alerts": {
+    "P001": [], "P002": ["R1", "R2"], "P003": ["R2"], "P004": [], "P005": ["R1"],
+    "P006": ["R2", "R4"], "P007": ["R2"], "P008": [], "P009": ["R3", "R5"], "P010": ["R1", "R2"]
+  },
+  "contradiction_rules": ["R5"],
+  "transitions": [
+    ["L01", "P001", "R1", "fired", ["L01"]],
+    ["D01", "P001", "R2", "fired", ["D01"]],
+    ["M01", "P001", "R2", "cleared", []],
+    ["C01", "P001", "R1", "cleared", []],
+    ["L02", "P002", "R1", "fired", ["L02"]],
+    ["D02", "P002", "R2", "fired", ["D02"]],
+    ["D03", "P003", "R2", "fired", ["D03"]],
+    ["D04", "P004", "R2", "fired", ["D04", "M04B"]],
+    ["M04C", "P004", "R2", "cleared", []],
+    ["D05A", "P005", "R2", "fired", ["D05A"]],
+    ["D05B", "P005", "R2", "cleared", []],
+    ["L05", "P005", "R1", "fired", ["L05"]],
+    ["L06", "P006", "R4", "fired", ["L06"]],
+    ["D06", "P006", "R2", "fired", ["D06"]],
+    ["D07", "P007", "R2", "fired", ["D07"]],
+    ["L08", "P008", "R3", "fired", ["L08"]],
+    ["L08B", "P008", "R3", "cleared", []],
+    ["L09", "P009", "R3", "fired", ["L09"]],
+    ["D09", "P009", "R5", "fired", ["M09", "D09"]],
+    ["D10", "P010", "R2", "fired", ["D10"]],
+    ["L10", "P010", "R1", "fired", ["L10"]],
+    ["C10", "P010", "R1", "cleared", []],
+    ["C10", "P010", "R4", "fired", ["L10", "C10"]],
+    ["C10B", "P010", "R1", "fired", ["L10", "C10", "C10B"]],
+    ["C10B", "P010", "R4", "cleared", []]
+  ],
+  "retrieval_queries": [
+    {"name": "all HbA1c results", "args": {"code": "HbA1c"}, "relevant": ["L01", "L02", "L03", "L05", "L06", "L07A", "L07B", "L10"]},
+    {"name": "all potassium results", "args": {"code": "potassium"}, "relevant": ["L08", "L08B", "L09"]},
+    {"name": "metformin records", "args": {"code": "metformin"}, "relevant": ["M01", "M04A", "M04B", "M04C", "M09"]},
+    {"name": "P004 medications", "args": {"patient_id": "P004", "event_type": "medication"}, "relevant": ["M04A", "M04B", "M04C"]},
+    {"name": "diabetes diagnoses from 2026-11-05", "args": {"code": "diabetes", "start": "2026-11-05"}, "relevant": ["D05B"]},
+    {"name": "P010 full record", "args": {"patient_id": "P010"}, "relevant": ["V10", "D10", "L10"]},
+    {"name": "HbA1c 2026-11-06..08", "args": {"code": "HbA1c", "start": "2026-11-06", "end": "2026-11-08"}, "relevant": ["L05", "L07B"]},
+    {"name": "HbA1c up to 2026-11-02", "args": {"code": "hba1c", "end": "2026-11-02"}, "relevant": ["L01", "L03", "L06", "L07A"]},
+    {"name": "encounters", "args": {"event_type": "encounter"}, "relevant": ["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10"]},
+    {"name": "P009 labs and diagnoses (lab_result)", "args": {"patient_id": "P009", "event_type": "lab_result"}, "relevant": ["L09"]},
+    {"name": "unknown code", "args": {"code": "insulin"}, "relevant": []}
+  ]
+}

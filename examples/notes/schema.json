@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "event_id",
+    "patient_id",
+    "event_type",
+    "occurred_at",
+    "arrival_sequence",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "encounter",
+        "lab_result",
+        "diagnosis",
+        "medication",
+        "correction",
+        "note"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "arrival_sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "_note": "Phrasings NOT used when building lexicon.json. Labelled by hand before the extractor was run on them; results are reported as-is, without tuning the lexicon afterwards.",
+  "cases": [
+    {"text": "Pt has no known diabetes.", "findings": [["diabetes", "negated", null]]},
+    {"text": "Diabetes: negative.", "findings": [["diabetes", "negated", null]]},
+    {"text": "Rule out diabetes vs. stress hyperglycemia.", "findings": [["diabetes", "uncertain", null]]},
+    {"text": "Started metformin 1 g today.", "findings": [["metformin", "affirmed", null]]},
+    {"text": "HbA1c of 9.2% three months ago.", "findings": [["HbA1c", "historical", 9.2]]},
+    {"text": "Mother and sister have hypertension.", "findings": [["hypertension", "family", null]]},
+    {"text": "Hypertension, on lisinopril.", "findings": [["hypertension", "affirmed", null]]},
+    {"text": "Denies any history of diabetes or hypertension.", "findings": [["diabetes", "negated", null], ["hypertension", "negated", null]]},
+    {"text": "Off metformin since August.", "findings": [["metformin", "stopped", null]]},
+    {"text": "K 3.4 mmol/L.", "findings": [["potassium", "affirmed", 3.4]]},
+    {"text": "Potassium normal.", "findings": []},
+    {"text": "No hypoglycemia on insulin.", "findings": [["insulin", "affirmed", null]]},
+    {"text": "HbA1c 64 mmol/mol.", "findings": [["HbA1c", "affirmed", 64.0]]},
+    {"text": "Diabetes resolved after bariatric surgery.", "findings": [["diabetes", "resolved", null]]},
+    {"text": "Possible hypokalemia, potassium 3.2 mmol/L.", "findings": [["hypokalemia", "uncertain", null], ["potassium", "affirmed", 3.2]]}
+  ]
+}

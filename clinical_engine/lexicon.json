@@ -1,0 +1,46 @@
+{
+  "_note": "Dictionary for the free-text note extractor. Synonyms and triggers are matched case-insensitively on word boundaries, longest phrase first.",
+  "concepts": [
+    {"name": "diabetes", "category": "condition",
+     "synonyms": ["diabetes", "diabetes mellitus", "type 2 diabetes", "type 2 diabetes mellitus", "t2dm", "dm2", "t2 diabetes"]},
+    {"name": "hypertension", "category": "condition",
+     "synonyms": ["hypertension", "htn", "high blood pressure"]},
+    {"name": "hypokalemia", "category": "condition",
+     "synonyms": ["hypokalemia", "hypokalaemia", "low potassium"]},
+    {"name": "metformin", "category": "medication",
+     "synonyms": ["metformin", "glucophage"]},
+    {"name": "insulin", "category": "medication",
+     "synonyms": ["insulin", "insulin glargine", "lantus"]},
+    {"name": "HbA1c", "category": "lab", "default_unit": "%",
+     "synonyms": ["hba1c", "hb a1c", "a1c", "hemoglobin a1c", "haemoglobin a1c", "glycated hemoglobin", "glycated haemoglobin"]},
+    {"name": "potassium", "category": "lab", "default_unit": "mmol/L",
+     "synonyms": ["potassium", "serum potassium"]}
+  ],
+  "triggers": {
+    "family": {
+      "pre": ["family history of", "family hx of", "mother has", "father has", "sibling has"]
+    },
+    "negated": {
+      "pre": ["no", "not", "denies", "denied", "without", "negative for", "no evidence of", "no signs of", "absence of", "free of", "never had"],
+      "post": ["ruled out", "was ruled out", "has been ruled out", "excluded", "is absent", "not present"]
+    },
+    "ended": {
+      "pre": ["no longer", "no longer on", "stopped", "discontinued", "came off"],
+      "post": ["resolved", "now resolved", "has resolved", "in remission", "stopped", "was stopped", "discontinued", "was discontinued", "held", "no longer present"]
+    },
+    "uncertain": {
+      "pre": ["possible", "possibly", "probable", "suspected", "suspect", "likely", "may have", "concern for", "rule out", "r/o", "questionable", "query"],
+      "post": ["suspected", "is possible", "cannot be ruled out", "cannot be excluded", "not excluded", "is likely"]
+    },
+    "historical": {
+      "pre": ["history of", "h/o", "hx of", "previous", "previously", "prior", "past", "formerly", "remote history of"]
+    },
+    "pseudo": ["no change", "no changes", "not only", "no increase", "no decrease", "not necessarily"],
+    "terminate": ["but", "however", "although", "though", "except", "yet", "whereas", "apart from"]
+  },
+  "ended_status": {"condition": "resolved", "medication": "stopped", "lab": "historical"},
+  "status_precedence": ["family", "negated", "ended", "uncertain", "historical"],
+  "units": {"%": "%", "mmol/l": "mmol/L", "mmol/mol": "mmol/mol", "mg/dl": "mg/dL", "meq/l": "mEq/L"},
+  "value_fillers": ["level", "levels", "value", "result", "was", "is", "of", "at", "now", "today", "low", "high", "measured", "improved", "to"],
+  "scope_window_words": 8
+}

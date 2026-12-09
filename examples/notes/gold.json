@@ -1,0 +1,28 @@
+{
+  "_note": "Hand-labelled. Findings are [concept, status, value]; value is null for non-lab concepts. N111 is labelled as corrected by C111.",
+  "findings": {
+    "N101": [["diabetes", "affirmed", null], ["metformin", "affirmed", null], ["HbA1c", "affirmed", 7.2]],
+    "N102": [["diabetes", "negated", null], ["hypertension", "negated", null], ["potassium", "affirmed", 3.1]],
+    "N103": [["metformin", "stopped", null], ["HbA1c", "historical", 9.4]],
+    "N104": [["diabetes", "uncertain", null], ["HbA1c", "affirmed", 8.6]],
+    "N105": [["diabetes", "family", null]],
+    "N106": [["hypokalemia", "resolved", null], ["diabetes", "negated", null]],
+    "N107": [["diabetes", "uncertain", null]],
+    "N108": [["insulin", "affirmed", null], ["diabetes", "affirmed", null], ["potassium", "affirmed", 2.7]],
+    "N109": [["diabetes", "resolved", null], ["metformin", "stopped", null]],
+    "N110": [["metformin", "negated", null], ["hypertension", "uncertain", null]],
+    "N111": [["HbA1c", "affirmed", 6.1]],
+    "N113": [],
+    "N114": [["hypokalemia", "negated", null], ["diabetes", "affirmed", null]],
+    "N115": [["diabetes", "affirmed", null], ["metformin", "affirmed", null]],
+    "N116": [["diabetes", "affirmed", null]],
+    "N117": [["hypertension", "negated", null], ["diabetes", "negated", null]],
+    "N118": [["potassium", "affirmed", 4.0]],
+    "N119": [["insulin", "stopped", null], ["HbA1c", "affirmed", 6.8]]
+  },
+  "final_alerts": {
+    "P101": ["N2"], "P102": ["R2"], "P103": ["N2"], "P104": ["N3", "N4"], "P105": [],
+    "P106": ["N1", "R2"], "P107": ["N4"], "P108": ["N5"], "P109": [], "P110": [],
+    "P111": ["N5"], "P112": [], "P113": []
+  }
+}

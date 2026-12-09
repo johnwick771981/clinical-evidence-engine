@@ -1,0 +1,42 @@
+[
+  {
+    "patient_id": "P001",
+    "age": 43
+  },
+  {
+    "patient_id": "P002",
+    "age": 46
+  },
+  {
+    "patient_id": "P003",
+    "age": 49
+  },
+  {
+    "patient_id": "P004",
+    "age": 52
+  },
+  {
+    "patient_id": "P005",
+    "age": 55
+  },
+  {
+    "patient_id": "P006",
+    "age": 58
+  },
+  {
+    "patient_id": "P007",
+    "age": 61
+  },
+  {
+    "patient_id": "P008",
+    "age": 64
+  },
+  {
+    "patient_id": "P009",
+    "age": 67
+  },
+  {
+    "patient_id": "P010",
+    "age": 70
+  }
+]

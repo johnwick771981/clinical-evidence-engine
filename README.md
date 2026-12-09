@@ -179,7 +179,7 @@ outputs/          Generated results
 - **Corrections are applied when a record is read**, so the original is never lost and the full history stays visible.
 - **There are three possible answers, not two.** "We don't know" is kept separate from "no", so missing data never looks like a negative result.
 - **Rules are data.** New rules, operators and record types can be added without changing the core logic.
-- **Only the Python standard library is used.** There is nothing to install, and it's easy to confirm that no AI models are involved.
+- **Only the Python standard library is used.** There is nothing to install, and no AI models are involved here.
 
 ## Limitations
 
